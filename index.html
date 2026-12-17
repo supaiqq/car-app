@@ -24,7 +24,7 @@
           <form class="garage__panel garage__form" id="car-form" novalidate>
             <h2 class="garage__panel-title" id="car-form-title">Добавить автомобиль</h2>
 
-            <div class="garage__batch">
+            <fieldset class="garage__batch">
               <div class="garage__field garage__field_type_inline">
                 <label class="garage__label" for="batch-size">Сколько автомобилей</label>
                 <input
@@ -46,9 +46,9 @@
               <p class="garage__batch-status" id="batch-status">
                 Механизм ввода: заранее заданное количество объектов
               </p>
-            </div>
+            </fieldset>
 
-            <div class="garage__grid">
+            <fieldset class="garage__grid">
               <div class="garage__field">
                 <label class="garage__label" for="car-brand">Марка</label>
                 <input
@@ -128,7 +128,7 @@
                   placeholder="1500000"
                 />
               </div>
-            </div>
+            </fieldset>
 
             <div class="garage__actions">
               <button
@@ -229,51 +229,53 @@
     </footer>
 
     <template id="car-template">
-      <li class="garage__card">
-        <div class="garage__card-head">
-          <input class="garage__checkbox" type="checkbox" aria-label="Выбрать автомобиль" />
-          <div class="garage__swatch"></div>
-          <div class="garage__card-title">
-            <p class="garage__card-brand"></p>
-            <p class="garage__card-color"></p>
-          </div>
-          <div class="garage__card-actions">
-            <button
-              class="garage__button garage__button_type_ghost garage__card-edit"
-              type="button"
-            >
-              Изменить
-            </button>
-            <button
-              class="garage__button garage__button_type_danger garage__card-delete"
-              type="button"
-            >
-              Удалить
-            </button>
-          </div>
-        </div>
-        <dl class="garage__specs">
-          <div class="garage__spec">
-            <dt class="garage__spec-label">Серийный номер</dt>
-            <dd class="garage__spec-value" data-key="serial"></dd>
-          </div>
-          <div class="garage__spec">
-            <dt class="garage__spec-label">Регистрационный номер</dt>
-            <dd class="garage__spec-value" data-key="regNumber"></dd>
-          </div>
-          <div class="garage__spec">
-            <dt class="garage__spec-label">Год выпуска</dt>
-            <dd class="garage__spec-value" data-key="year"></dd>
-          </div>
-          <div class="garage__spec">
-            <dt class="garage__spec-label">Год техосмотра</dt>
-            <dd class="garage__spec-value" data-key="inspectionYear"></dd>
-          </div>
-          <div class="garage__spec">
-            <dt class="garage__spec-label">Цена</dt>
-            <dd class="garage__spec-value" data-key="price"></dd>
-          </div>
-        </dl>
+      <li>
+        <article class="garage__card">
+          <header class="garage__card-head">
+            <input class="garage__checkbox" type="checkbox" aria-label="Выбрать автомобиль" />
+            <div class="garage__swatch" aria-hidden="true"></div>
+            <div class="garage__card-title">
+              <h3 class="garage__card-brand"></h3>
+              <p class="garage__card-color"></p>
+            </div>
+            <div class="garage__card-actions">
+              <button
+                class="garage__button garage__button_type_ghost garage__card-edit"
+                type="button"
+              >
+                Изменить
+              </button>
+              <button
+                class="garage__button garage__button_type_danger garage__card-delete"
+                type="button"
+              >
+                Удалить
+              </button>
+            </div>
+          </header>
+          <dl class="garage__specs">
+            <div class="garage__spec">
+              <dt class="garage__spec-label">Серийный номер</dt>
+              <dd class="garage__spec-value" data-key="serial"></dd>
+            </div>
+            <div class="garage__spec">
+              <dt class="garage__spec-label">Регистрационный номер</dt>
+              <dd class="garage__spec-value" data-key="regNumber"></dd>
+            </div>
+            <div class="garage__spec">
+              <dt class="garage__spec-label">Год выпуска</dt>
+              <dd class="garage__spec-value" data-key="year"></dd>
+            </div>
+            <div class="garage__spec">
+              <dt class="garage__spec-label">Год техосмотра</dt>
+              <dd class="garage__spec-value" data-key="inspectionYear"></dd>
+            </div>
+            <div class="garage__spec">
+              <dt class="garage__spec-label">Цена</dt>
+              <dd class="garage__spec-value" data-key="price"></dd>
+            </div>
+          </dl>
+        </article>
       </li>
     </template>
 

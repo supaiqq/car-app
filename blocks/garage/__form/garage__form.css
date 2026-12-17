@@ -1,13 +1,15 @@
-/* Форма: поля, сетка полей, режим формирования массива */
+/* Форма -  поля, сетка полей, режим формирования массива */
 .garage__batch {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
+  margin: 0;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--bg-soft);
+  min-inline-size: 0;
 }
 
 .garage__batch-status {
@@ -18,10 +20,15 @@
   color: var(--muted);
 }
 
+/* Обнулены рамка и отступы по умолчанию у fieldset */
 .garage__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
 }
 
 .garage__field {

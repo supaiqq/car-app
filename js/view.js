@@ -47,7 +47,9 @@ export function render() {
 
 /* Карточка одной записи  */
 function createCard(car) {
-  const card = template.content.querySelector('.garage__card').cloneNode(true);
+  // корень шаблона — <li>, внутри него лежит <article class="garage__card">
+  const item = template.content.firstElementChild.cloneNode(true);
+  const card = item.querySelector('.garage__card');
   card.dataset.id = String(car.id);
 
   card.querySelector('.garage__card-brand').textContent = car.brand;
@@ -60,7 +62,7 @@ function createCard(car) {
   card.querySelector('[data-key="inspectionYear"]').textContent = car.inspectionYear;
   card.querySelector('[data-key="price"]').textContent = formatPrice(car.price);
 
-  return card;
+  return item;
 }
 
 /* Строка состояния над списком */
