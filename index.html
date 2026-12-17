@@ -3,36 +3,280 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="База данных автомобилей: ввод с клавиатуры, просмотр, поиск, сортировка и удаление записей"
+    />
     <link rel="stylesheet" href="./index.css" />
-    <title>Сервис To-Do</title>
+    <title>Автопарк</title>
   </head>
   <body class="body">
     <main class="main">
-      <section class="to-do">
-        <h1 class="to-do__title">Список дел</h1>
-        <form class="to-do__form">
-          <input
-            class="to-do__input"
-            name="task"
-            placeholder="Следующее дело..."
-          />
-          <button class="to-do__submit">Добавить</button>
-        </form>
-        <ul class="to-do__list"></ul>
+      <section class="garage">
+        <header class="garage__head">
+          <h1 class="garage__title">Автопарк</h1>
+          <p class="garage__subtitle">
+            Курсовая работа по вебу
+          </p>
+        </header>
+
+        <div class="garage__panels">
+          <form class="garage__panel garage__form" id="car-form" novalidate>
+            <h2 class="garage__panel-title" id="car-form-title">Добавить автомобиль</h2>
+
+            <div class="garage__batch">
+              <div class="garage__field garage__field_type_inline">
+                <label class="garage__label" for="batch-size">Сколько автомобилей</label>
+                <input
+                  class="garage__input"
+                  id="batch-size"
+                  type="number"
+                  min="1"
+                  max="99"
+                  value="3"
+                />
+              </div>
+              <button
+                class="garage__button garage__button_type_ghost"
+                type="button"
+                id="batch-start"
+              >
+                Ввести заданное количество
+              </button>
+              <p class="garage__batch-status" id="batch-status">
+                Механизм ввода: заранее заданное количество объектов
+              </p>
+            </div>
+
+            <div class="garage__grid">
+              <div class="garage__field">
+                <label class="garage__label" for="car-brand">Марка</label>
+                <input
+                  class="garage__input"
+                  id="car-brand"
+                  name="brand"
+                  type="text"
+                  placeholder="Toyota Camry"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-color">Цвет</label>
+                <input
+                  class="garage__input"
+                  id="car-color"
+                  name="color"
+                  type="text"
+                  placeholder="Красный"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-serial">Серийный номер</label>
+                <input
+                  class="garage__input"
+                  id="car-serial"
+                  name="serial"
+                  type="text"
+                  placeholder="VIN-0001"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-regNumber">Регистрационный номер</label>
+                <input
+                  class="garage__input"
+                  id="car-regNumber"
+                  name="regNumber"
+                  type="text"
+                  placeholder="А123БВ77"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-year">Год выпуска</label>
+                <input
+                  class="garage__input"
+                  id="car-year"
+                  name="year"
+                  type="number"
+                  min="1900"
+                  max="2100"
+                  placeholder="2020"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-inspectionYear">Год техосмотра</label>
+                <input
+                  class="garage__input"
+                  id="car-inspectionYear"
+                  name="inspectionYear"
+                  type="number"
+                  min="1900"
+                  max="2100"
+                  placeholder="2024"
+                />
+              </div>
+              <div class="garage__field">
+                <label class="garage__label" for="car-price">Цена, ₽</label>
+                <input
+                  class="garage__input"
+                  id="car-price"
+                  name="price"
+                  type="number"
+                  min="0"
+                  placeholder="1500000"
+                />
+              </div>
+            </div>
+
+            <div class="garage__actions">
+              <button
+                class="garage__button garage__button_type_primary"
+                type="submit"
+                id="car-submit"
+              >
+                Добавить в базу
+              </button>
+              <button
+                class="garage__button garage__button_type_ghost"
+                type="button"
+                id="car-reset"
+              >
+                Очистить форму
+              </button>
+            </div>
+          </form>
+
+          <form class="garage__panel" id="search-form">
+            <h2 class="garage__panel-title">Поиск по свойству</h2>
+            <div class="garage__field">
+              <label class="garage__label" for="search-field">Свойство</label>
+              <select class="garage__select" id="search-field"></select>
+            </div>
+            <div class="garage__field">
+              <label class="garage__label" for="search-value">Значение</label>
+              <input
+                class="garage__input"
+                id="search-value"
+                type="text"
+                placeholder="Например, Toyota"
+                autocomplete="off"
+              />
+            </div>
+            <div class="garage__actions">
+              <button class="garage__button garage__button_type_primary" type="submit">
+                Найти
+              </button>
+              <button
+                class="garage__button garage__button_type_ghost"
+                type="button"
+                id="search-reset"
+              >
+                Сбросить
+              </button>
+            </div>
+          </form>
+
+          <form class="garage__panel" id="sort-form">
+            <h2 class="garage__panel-title">Сортировка</h2>
+            <div class="garage__field">
+              <label class="garage__label" for="sort-field">Свойство</label>
+              <select class="garage__select" id="sort-field"></select>
+            </div>
+            <div class="garage__field">
+              <label class="garage__label" for="sort-dir">Порядок</label>
+              <select class="garage__select" id="sort-dir">
+                <option value="asc">По возрастанию</option>
+                <option value="desc">По убыванию</option>
+              </select>
+            </div>
+            <div class="garage__actions">
+              <button class="garage__button garage__button_type_primary" type="submit">
+                Упорядочить
+              </button>
+              <button
+                class="garage__button garage__button_type_ghost"
+                type="button"
+                id="sort-reset"
+              >
+                Сбросить
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="garage__toolbar">
+          <p class="garage__badge" id="list-status">Показаны все записи</p>
+          <button
+            class="garage__button garage__button_type_danger"
+            type="button"
+            id="delete-selected"
+          >
+            Удалить выбранные
+          </button>
+        </div>
+
+        <ul class="garage__list" id="car-list"></ul>
+        <p class="garage__empty" id="car-empty" hidden>
+          Список пуст. Добавьте автомобиль или измените условия поиска.
+        </p>
       </section>
     </main>
 
-    <footer class="footer">© Yandex.Praktikum 2025</footer>
+    <footer class="footer">
+      Стовбчатый Д.И. 8К44
+    </footer>
 
-    <template id="to-do__item-template">
-      <li class="to-do__item">
-        <span class="to-do__item-text"></span>
-        <button class="to-do__item-button to-do__item-button_type_edit" aria-label="Редактировать"></button>
-        <button class="to-do__item-button to-do__item-button_type_duplicate" aria-label="Копировать"></button>
-        <button class="to-do__item-button to-do__item-button_type_delete" aria-label="Удалить"></button>
+    <template id="car-template">
+      <li class="garage__card">
+        <div class="garage__card-head">
+          <input class="garage__checkbox" type="checkbox" aria-label="Выбрать автомобиль" />
+          <div class="garage__swatch"></div>
+          <div class="garage__card-title">
+            <p class="garage__card-brand"></p>
+            <p class="garage__card-color"></p>
+          </div>
+          <div class="garage__card-actions">
+            <button
+              class="garage__button garage__button_type_ghost garage__card-edit"
+              type="button"
+            >
+              Изменить
+            </button>
+            <button
+              class="garage__button garage__button_type_danger garage__card-delete"
+              type="button"
+            >
+              Удалить
+            </button>
+          </div>
+        </div>
+        <dl class="garage__specs">
+          <div class="garage__spec">
+            <dt class="garage__spec-label">Серийный номер</dt>
+            <dd class="garage__spec-value" data-key="serial"></dd>
+          </div>
+          <div class="garage__spec">
+            <dt class="garage__spec-label">Регистрационный номер</dt>
+            <dd class="garage__spec-value" data-key="regNumber"></dd>
+          </div>
+          <div class="garage__spec">
+            <dt class="garage__spec-label">Год выпуска</dt>
+            <dd class="garage__spec-value" data-key="year"></dd>
+          </div>
+          <div class="garage__spec">
+            <dt class="garage__spec-label">Год техосмотра</dt>
+            <dd class="garage__spec-value" data-key="inspectionYear"></dd>
+          </div>
+          <div class="garage__spec">
+            <dt class="garage__spec-label">Цена</dt>
+            <dd class="garage__spec-value" data-key="price"></dd>
+          </div>
+        </dl>
       </li>
     </template>
 
-    <script src="index.js" defer></script>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,91 @@
+/* Форма: поля, сетка полей, режим формирования массива */
+.garage__batch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-soft);
+}
+
+.garage__batch-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.garage__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.garage__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.garage__field_type_inline {
+  inline-size: 170px;
+}
+
+.garage__label {
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.garage__input,
+.garage__select {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.garage__select {
+  cursor: pointer;
+}
+
+.garage__input::placeholder {
+  color: #5c6478;
+}
+
+.garage__input:hover,
+.garage__select:hover {
+  border-color: var(--border-strong);
+}
+
+.garage__input:focus,
+.garage__select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.garage__input_invalid {
+  border-color: var(--danger);
+}
+
+.garage__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.garage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: auto;
+}

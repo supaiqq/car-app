@@ -1,0 +1,27 @@
+/* Панели управления: ввод, поиск, сортировка */
+.garage__panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.garage__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.garage__form {
+  grid-column: 1 / -1;
+}
+
+.garage__panel-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.3;
+}

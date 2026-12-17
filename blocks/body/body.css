@@ -1,9 +1,27 @@
+:root {
+  --bg: #0a0c12;
+  --bg-soft: #10131c;
+  --surface: #161b27;
+  --surface-2: #1d2331;
+  --border: #262d3d;
+  --border-strong: #333c50;
+  --text: #eef1f7;
+  --muted: #8b93a7;
+  --accent: #6d7cff;
+  --accent-hover: #5a68e6;
+  --danger: #ff5c72;
+  --danger-soft: rgba(255, 92, 114, 0.14);
+  --danger-hover: rgba(255, 92, 114, 0.22);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
 .body {
   min-block-size: 100dvb;
   box-sizing: border-box;
   display: grid;
   grid-template-rows: 1fr auto;
   font-family: 'Inter', Helvetica, sans-serif;
-  color: #fff;
-  background-color: #000;
+  color: var(--text);
+  background-color: var(--bg);
 }

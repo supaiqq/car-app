@@ -1,0 +1,32 @@
+/* Блок «garage»: корень раздела и шапка */
+.garage {
+  max-inline-size: 1080px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.garage__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.garage__title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(34px, 6vw, 56px);
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.garage__subtitle {
+  margin: 0 auto;
+  max-inline-size: 620px;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
